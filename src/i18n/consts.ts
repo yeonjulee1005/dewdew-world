@@ -103,7 +103,6 @@ export const MENU_ITEMS = {
     uses: {
       title: 'I use this',
       editor: 'IDE',
-      editorExtensions: 'IDE Add-ons',
       terminal: 'Terminal',
       desktopApp: 'Desktop App',
       hardware: 'Hardware'
@@ -164,7 +163,6 @@ export const MENU_ITEMS = {
     uses: {
       title: '저는 이런 것들을 사용해요',
       editor: 'IDE',
-      editorExtensions: 'IDE Add-ons',
       terminal: '터미널',
       desktopApp: '데스크탑 앱',
       hardware: '하드웨어'
@@ -213,44 +211,44 @@ const MAIN_STACK = [
 /**
 * ! Uses Static Data!
 */
-const USES_EDITOR = [
-  { name: 'Cursor', link: 'https://cursor.sh/' },
-  { name: 'Xcode', link: 'https://developer.apple.com/xcode/' },
-  { name: 'Android Studio', link: 'https://developer.android.com/studio' },
-] as UsesData[]
-
-const USES_EDITOR_EXTENSIONS = [
-  { name: 'Theme: Lilac', link: 'https://open-vsx.org/extension/shubham-saudolla/lilac' },
-  { name: 'I18n Ally', link: 'https://open-vsx.org/extension/lokalise/i18n-ally' },
-  { name: 'Iconify IntelliSense', link: 'https://open-vsx.org/extension/antfu/iconify' },
-  { name: 'Nuxtr', link: 'https://open-vsx.org/extension/Nuxtr/nuxtr-vscode' },
-  { name: 'Dewdew Snippets', link: 'https://open-vsx.org/extension/dewdewsnippets/dewdew-snippets' },
-  { name: 'Dewdew Clock', link: 'https://open-vsx.org/extension/DewdewClock/dewdew-clock' },
-  { name: 'Icon Theme: Material Icon Theme', link: 'https://open-vsx.org/extension/PKief/material-icon-theme' },
-] as UsesData[]
-
 const USES_TERMINAL = [
   { name: 'Ghostty', link: 'https://ghostty.org/' },
-  { name: 'Oh my zsh', link: 'https://ohmyz.sh/' },
-  { name: 'Font: Hack Font', link: 'https://github.com/source-foundry/Hack' }
+  { name: 'Herdr', link: 'https://herdr.dev/tui' },
+  { name: 'Herdr Plugins', link: 'https://herdr.dev/tui/plugins/' },
+  { name: 'Oh My zsh', link: 'https://ohmyz.sh/' },
+  { name: 'Font: D2Coding', link: 'https://github.com/naver/d2-coding-font' }
+] as UsesData[]
+
+const USES_IDE = [
+  { name: 'Grok Build', link: 'https://grok.com/product/build' },
+  { name: 'Xcode', link: 'https://developer.apple.com/xcode/' },
+  { name: 'Android Studio', link: 'https://developer.android.com/studio' },
+  { name: 'Theme: Lilac', link: 'https://open-vsx.org/extension/shubham-saudolla/lilac' },
+  { name: 'Icon Theme: Material Icon Theme', link: 'https://open-vsx.org/extension/PKief/material-icon-theme' },
+  { name: 'Self Plugin: Dewdew Snippets', link: 'https://open-vsx.org/extension/dewdewsnippets/dewdew-snippets' },
+  { name: 'Self Plugin: Dewdew Clock', link: 'https://open-vsx.org/extension/DewdewClock/dewdew-clock' },
+  { name: 'Plugin: Nuxtr', link: 'https://open-vsx.org/extension/Nuxtr/nuxtr-vscode' },
+  { name: 'Plugin: I18n Ally', link: 'https://open-vsx.org/extension/lokalise/i18n-ally' },
+  { name: 'Plugin: Iconify IntelliSense', link: 'https://open-vsx.org/extension/antfu/iconify' }
 ] as UsesData[]
 
 const USES_DESKTOP_APP = [
-  { name: 'Arc Borwser', link: 'https://arc.net/' },
+  { name: 'Dia Browser', link: 'https://www.diabrowser.com' },
   { name: 'GitHub Desktop', link: 'https://desktop.github.com/' },
   { name: 'Obsidian', link: 'https://obsidian.md/' },
-  { name: 'Slack', link: 'https://slack.com/intl/ko-kr/' },
-  { name: 'Figma', link: 'https://www.figma.com/' }
+  { name: 'Blender', link: 'https://www.blender.org/' },
+  { name: 'Hide', link: 'https://withhide.dev/' },
+  { name: 'Plaude', link: 'https://web.plaud.ai/' }
 ] as UsesData[]
 
 const USES_HARDWARE = [
   { name: 'MacBook Pro 13-inch, M2 Pro 32GB(Home)', link: 'https://www.apple.com/macbook-pro/' },
   { name: 'HHKB Professional Hybrid Type-S', link: 'https://happyhackingkb.com/' },
   { name: 'Logitech MX Master 3S', link: 'https://www.logitech.com/ko-kr/products/mice/mx-master-3s-business-wireless-mouse.910-006584.html?sp=2&searchclick=logi' },
-  { name: 'LG UltraFine 4K Display `27', link: 'https://www.lg.com/us/4k-monitors' },
   { name: 'LG UltraFine 4K Display `32', link: 'https://www.lg.com/us/4k-monitors' },
   { name: 'IPad Pro M4 11-inch', link: 'https://www.apple.com/ipad-pro/' },
-  { name: 'Motion Desk Setup 1400x700', link: '/' }
+  { name: 'Motion Desk Setup 1400x700', link: '/' },
+  { name: 'Bowers & Wilkins PX7 SE2', link: 'https://bowerswilkinskorea.co.kr/Headphones/?idx=14' }
 ] as UsesData[]
 
 /**
@@ -270,9 +268,8 @@ export {
   type FooterLinks,
   MAIN_REFERENCE,
   MAIN_STACK,
-  USES_EDITOR,
-  USES_EDITOR_EXTENSIONS,
   USES_TERMINAL,
+  USES_IDE,
   USES_DESKTOP_APP,
   USES_HARDWARE,
   FOOTER_LINKS
