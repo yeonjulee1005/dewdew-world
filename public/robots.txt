@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /assets/
-
-Sitemap: https://www.dewdew.world/sitemap-index.xml

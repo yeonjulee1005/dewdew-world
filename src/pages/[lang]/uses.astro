@@ -4,7 +4,7 @@ import Bold from '@components/Bold.astro'
 import List from '@components/uses/List.astro'
 
 import { LOCALES, type Lang } from '../../i18n.ts'
-import { MENU_ITEMS, USES_EDITOR, USES_EDITOR_EXTENSIONS, USES_TERMINAL, USES_DESKTOP_APP, USES_HARDWARE, USES_TITLE, USES_DESCRIPTION } from '../../i18n/consts.ts'
+import { MENU_ITEMS, USES_TERMINAL, USES_IDE, USES_DESKTOP_APP, USES_HARDWARE, USES_TITLE, USES_DESCRIPTION } from '../../i18n/consts.ts'
 
 const locale = Astro.currentLocale as Lang;
 
@@ -21,17 +21,13 @@ export const getStaticPaths = () =>
         <Bold customClass='text-red-400' text=',' /><br />
       </h1><br />
       <h2 class="text-2xl pt-2">
-        {MENU_ITEMS[locale as keyof typeof MENU_ITEMS].uses.editor}
-      </h2>
-      <List lists={USES_EDITOR} />
-      <h2 class="text-2xl pt-8  border-t border-neutral-700">
-        {MENU_ITEMS[locale as keyof typeof MENU_ITEMS].uses.editorExtensions}
-      </h2>
-      <List lists={USES_EDITOR_EXTENSIONS} />
-      <h2 class="text-2xl pt-8  border-t border-neutral-700">
         {MENU_ITEMS[locale as keyof typeof MENU_ITEMS].uses.terminal}
       </h2>
       <List lists={USES_TERMINAL} />
+      <h2 class="text-2xl pt-8  border-t border-neutral-700">
+        {MENU_ITEMS[locale as keyof typeof MENU_ITEMS].uses.editor}
+      </h2>
+      <List lists={USES_IDE} />
       <h2 class="text-2xl pt-8  border-t border-neutral-700">
         {MENU_ITEMS[locale as keyof typeof MENU_ITEMS].uses.desktopApp}
       </h2>

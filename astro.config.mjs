@@ -29,6 +29,22 @@ const getSiteUrl = () => {
   return 'https://www.dewdew.world'; // 기본값
 };
 
+// robots.txt 정책
+// - AI 학습 봇(GPTBot·ClaudeBot·Google-Extended 등): 허용 (2026-12-14 결정, #353)
+// - AI 검색 봇·국내 검색 봇은 명시적으로 허용
+// - Vercel preview 빌드는 전체 차단
+const isPreviewBuild = process.env.VERCEL_ENV === 'preview';
+const SEARCH_BOTS = [
+  'Googlebot', 'Bingbot', 'Yeti', 'Daum', 'Applebot',
+  'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
+];
+const robotsPolicy = isPreviewBuild
+  ? [{ userAgent: '*', disallow: '/' }]
+  : [
+      ...SEARCH_BOTS.map((userAgent) => ({ userAgent, allow: '/' })),
+      { userAgent: '*', allow: '/' },
+    ];
+
 // https://astro.build/config
 export default defineConfig({
   devToolbar: { enabled: true },
@@ -71,7 +87,11 @@ export default defineConfig({
         ),
       },
     }),
-    robotsTxt(),
+    robotsTxt({
+      policy: robotsPolicy,
+      transform: (content) =>
+        isPreviewBuild ? content : `# AI 학습 봇 허용 (2026-12-14 결정)\n${content}`,
+    }),
     mdx()
   ],
   site: getSiteUrl(),

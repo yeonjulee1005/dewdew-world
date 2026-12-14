@@ -3,14 +3,14 @@ import Head from '@components/Head.astro'
 import Link from '@components/Link.astro'
 
 import { MENU_ITEMS } from '../i18n/consts.ts'
-import { type Lang } from '../i18n.ts'
+import { LOCALES, type Lang } from '../i18n.ts'
 
 const title = 'Dewdew | 404'
 const description = 'Dewdew World 🌏'
 
 const locale = Astro.currentLocale as Lang;
 ---
-<html lang='en'>
+<html lang={LOCALES[locale]?.lang || locale || 'en-US'}>
   <head>
     <Head title={title} description={description} />
   </head>
