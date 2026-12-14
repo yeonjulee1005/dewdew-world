@@ -4,6 +4,7 @@ import Desktop from '@components/header/Desktop.astro'
 import Mobile from '@components/header/Mobile.astro'
 import Footer from '@components/Footer.astro'
 import { SITE_DESCRIPTION } from '../i18n/consts'
+import { LOCALES, DEFAULT_LOCALE, type Lang } from '../i18n'
 
 interface Props {
   title: string
@@ -14,8 +15,11 @@ interface Props {
 const { title, description = SITE_DESCRIPTION[Astro.currentLocale as keyof typeof SITE_DESCRIPTION], robots = 'index, follow' } = Astro.props
 
 Astro.response.headers.set('X-Robots-Tag', robots)
+
+const locale = (Astro.currentLocale || DEFAULT_LOCALE) as Lang
+const htmlLang = LOCALES[locale]?.lang || locale
 ---
-<html lang='en'>
+<html lang={htmlLang}>
   <head>
     <Head title={title} description={description} robots={robots} />
   </head>

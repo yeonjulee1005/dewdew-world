@@ -1,0 +1,22 @@
+# Dewdew World
+
+> Dewdew World is the personal tech blog of Dewdew (Yeonju Lee), sharing insights and hands-on experience with the JavaScript ecosystem — mainly Nuxt, Astro and Supabase. Content is published in Korean (ko) and English (en); many posts exist in Korean only.
+
+## English
+
+- [Home](https://www.dewdew.world/en/): Introduction, tech stack and open-source contributions
+- [Tech posts](https://www.dewdew.world/en/tech/): List of English blog posts
+- [Uses](https://www.dewdew.world/en/uses/): Software and hardware used for daily development
+- [RSS](https://www.dewdew.world/en/rss.xml): Feed of English posts
+
+## 한국어 (Korean)
+
+- [홈](https://www.dewdew.world/ko/): 소개, 기술 스택, 오픈소스 기여
+- [기술 블로그](https://www.dewdew.world/ko/tech/): 한국어 게시글 목록
+- [업무 환경](https://www.dewdew.world/ko/uses/): 개발에 쓰는 소프트웨어와 하드웨어
+- [RSS](https://www.dewdew.world/ko/rss.xml): 한국어 게시글 피드
+
+## Optional
+
+- [Sitemap](https://www.dewdew.world/sitemap-index.xml): All public URLs with ko/en alternates
+- [GitHub](https://github.com/yeonjulee1005): Author's open-source work

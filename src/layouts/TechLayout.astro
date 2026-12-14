@@ -12,7 +12,7 @@ import Comment from '@components/tech/Comment.astro'
 import BottomNavigation from '@components/tech/BottomNavigation.astro'
 
 import { MENU_ITEMS } from '../i18n/consts'
-import { type Lang } from '../i18n'
+import { LOCALES, type Lang } from '../i18n'
 import type { lazy } from 'astro:schema'
 
 const locale = Astro.currentLocale as Lang;
@@ -78,6 +78,14 @@ const avatarImageUrl = frontmatter.avatar.startsWith('http')
   ? frontmatter.avatar
   : new URL(frontmatter.avatar, Astro.site || Astro.url.origin).href
 
+const htmlLang = LOCALES[locale]?.lang || locale
+
+// 같은 글의 번역이 있는 언어만 hreflang으로 연결 (없는 언어판 링크는 404가 되므로 제외)
+const currentSlugId = Astro.params.slug || new URL(Astro.request.url).pathname.split('/').filter(Boolean).pop()
+const alternateLangs = (await getCollection('tech'))
+  .filter((tech) => !tech.data.isDraft && tech.id.split('/').slice(1).join('/').replace(/\/index$/, '') === currentSlugId)
+  .map((tech) => tech.id.split('/')[0] as Lang)
+
 const blogPostingSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -89,7 +97,6 @@ const blogPostingSchema = {
   author: {
     '@type': 'Person',
     name: frontmatter.author,
-    email: frontmatter.authorContact,
     image: avatarImageUrl,
   },
   publisher: {
@@ -103,13 +110,13 @@ const blogPostingSchema = {
   },
   keywords: frontmatter.tags.join(', '),
   articleSection: 'Tech',
-  inLanguage: locale,
+  inLanguage: htmlLang,
   url: Astro.url.href,
 }
 ---
-<html lang={locale}>
+<html lang={htmlLang}>
   <head>
-    <Head title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} robots={robots} type="article" schema={blogPostingSchema} />
+    <Head title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} robots={robots} type="article" schema={blogPostingSchema} alternateLangs={alternateLangs} />
   </head>
   <body>
     <Desktop />

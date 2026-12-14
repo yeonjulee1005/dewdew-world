@@ -1,24 +1,46 @@
 ---
 import '@styles/index.scss'
 import SpeedInsights from '@vercel/speed-insights/astro'
+import { LOCALES, DEFAULT_LOCALE, getLocalePaths, type Lang } from '../i18n.ts'
+import { FOOTER_LINKS } from '../i18n/consts.ts'
 
 export interface Props {
   title: string
   description: string
-  image?: string
+  image?: string | URL
   robots?: string
   type?: 'website' | 'article'
   schema?: object
+  // 이 페이지의 번역이 실제로 있는 언어 목록 (생략 시 전체 언어). hreflang·og:locale:alternate에 사용
+  alternateLangs?: Lang[]
 }
 
 const {
   title,
   description,
-  image = new URL('/images/dewdew_world.webp', Astro.site),
+  image = '/images/dewdew_world.webp',
   robots = 'index, follow',
   type = 'website',
   schema,
+  alternateLangs = Object.keys(LOCALES) as Lang[],
 } = Astro.props
+
+const siteOrigin = Astro.site?.origin || Astro.url.origin
+
+// Vercel preview 빌드는 색인되지 않도록 강제 noindex (운영 빌드만 페이지별 robots 값을 따름)
+const isPreview = process.env.VERCEL_ENV === 'preview'
+const robotsContent = isPreview ? 'noindex, nofollow' : robots
+
+// og:image 등은 절대 URL이어야 하므로 상대경로를 사이트 기준으로 변환
+const imageUrl = new URL(image, siteOrigin).href
+
+// 언어 정보: <html lang>과 같은 BCP 47 값(ko-KR) → og:locale 형식(ko_KR)
+const locale = (Astro.currentLocale || DEFAULT_LOCALE) as Lang
+const toOgLocale = (lang: Lang) => (LOCALES[lang]?.lang || lang).replace('-', '_')
+const alternatePaths = getLocalePaths(Astro.url).filter(({ lang }) => alternateLangs.includes(lang))
+const defaultPath = alternatePaths.find(({ lang }) => lang === DEFAULT_LOCALE) || alternatePaths[0]
+
+const sameAs = FOOTER_LINKS.filter(({ link }) => link.startsWith('http')).map(({ link }) => link)
 
 // 기본 WebSite Schema (schema prop이 없을 때만)
 const defaultWebsiteSchema = !schema ? {
@@ -27,18 +49,12 @@ const defaultWebsiteSchema = !schema ? {
   name: 'Dewdew World',
   url: Astro.site?.href || Astro.url.origin,
   description: description,
+  inLanguage: LOCALES[locale]?.lang || locale,
   publisher: {
     '@type': 'Person',
     name: 'Dewdew',
     url: Astro.site?.href || Astro.url.origin,
-  },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${Astro.site?.href || Astro.url.origin}/search?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
+    sameAs,
   },
 } : null
 
@@ -69,7 +85,7 @@ const schemaData = schema || defaultWebsiteSchema
   content='width=device-width, initial-scale=1.0, viewport-fit=cover'
 />
 <meta name='description' content={description} />
-<meta name='robots' content={robots} />
+<meta name='robots' content={robotsContent} />
 <meta name='generator' content={Astro.generator} />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,6 +120,12 @@ const schemaData = schema || defaultWebsiteSchema
 <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="canonical" href={Astro.url.href} />
+{alternatePaths.length > 1 && alternatePaths.map(({ lang, path }) => (
+  <link rel='alternate' hreflang={LOCALES[lang]?.lang || lang} href={new URL(path, siteOrigin).href} />
+))}
+{alternatePaths.length > 1 && defaultPath && (
+  <link rel='alternate' hreflang='x-default' href={new URL(defaultPath.path, siteOrigin).href} />
+)}
 <link rel='manifest' href='/site.webmanifest' />
 <link rel='mask-icon' href='/images/safari-pinned-tab.svg' color='#5bbad5' />
 <link rel='mask-icon' href='/images/safari-pinned-tab.svg' color='#5bbad5' />
@@ -133,18 +155,22 @@ const schemaData = schema || defaultWebsiteSchema
 <meta name='msapplication-TileColor' content='#da532c' />
 <meta name='theme-color' content='#ffffff' />
 
-<meta property='og:type' content='website' />
+<meta property='og:type' content={type} />
 <meta property='og:site_name' content='Dewdew' />
 <meta property='og:url' content={Astro.url} />
 <meta property='og:title' content={title} />
 <meta property='og:description' content={description} />
-<meta property='og:image' content={image} />
+<meta property='og:image' content={imageUrl} />
+<meta property='og:locale' content={toOgLocale(locale)} />
+{alternateLangs.filter((lang) => lang !== locale).map((lang) => (
+  <meta property='og:locale:alternate' content={toOgLocale(lang)} />
+))}
 
 <meta name='twitter:card' content='summary_large_image' />
 <meta property='twitter:url' content={Astro.url} />
 <meta property='twitter:title' content={title} />
 <meta property='twitter:description' content={description} />
-<meta property='twitter:image' content={image} />
+<meta property='twitter:image' content={imageUrl} />
 
 {schemaData && (
   <script type='application/ld+json' set:html={JSON.stringify(schemaData)} />
