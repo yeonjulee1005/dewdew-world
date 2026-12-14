@@ -2,7 +2,12 @@
   "redirects": [
     {
       "source": "/((?!ads\\.txt$|robots\\.txt$).*)",
-      "has": [{ "type": "host", "value": "dewdew.world" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "dewdew.world"
+        }
+      ],
       "destination": "https://www.dewdew.world/$1",
       "permanent": true
     },
@@ -18,5 +23,22 @@
     }
   ],
   "buildCommand": "bun run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "dewdew-world.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }
