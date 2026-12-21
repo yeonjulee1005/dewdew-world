@@ -193,9 +193,11 @@ export const MENU_ITEMS = {
 const MAIN_REFERENCE = [
   { title: 'Github Profile', label: 'github', link: 'https://github.com/yeonjulee1005'},
   { title: 'Dewdew Dev', label: 'dewdew', link: 'https://www.dewdew.dev'},
-  { title: 'DooramG (Web/IOS)', label: 'dooramG', link: 'https://www.dooramg.com'},
+  { title: 'Pets for All (Chrome Extension, MacOS, Mac Appstore)', label: 'petsForAll', link: 'https://petsforall.dewdew.app/'},
+  { title: 'Signa Wifi (MacOS, Mac Appstore)', label: 'signaWifi', link: 'https://signa.dewdew.app/'},
   { title: 'DewBee (Web/IOS)', label: 'dewBee', link: 'https://dewbee.dewdew.world'},
-  { title: 'Display Check Test (Web/IOS)', label: 'dewdew', link: 'https://monitors.dewdew.world'}
+  { title: 'Display Check Test (Web/IOS)', label: 'dewdew', link: 'https://monitors.dewdew.world'},
+  { title: 'DooramG (Web/IOS)', label: 'dooramG', link: 'https://www.dooramg.com'}
 ] as Item[]
 
 const MAIN_STACK = [
