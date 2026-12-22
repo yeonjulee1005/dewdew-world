@@ -20,7 +20,7 @@ const getSiteUrl = () => {
   const env = process.env.VERCEL_ENV || process.env.NODE_ENV;
   const branch = process.env.VERCEL_GIT_COMMIT_REF;
 
-  if (env === 'production' && branch === 'master') {
+  if (env === 'production' && branch === 'main') {
     return 'https://www.dewdew.world';
   } else if (env === 'preview' || branch === 'develop') {
     return 'https://dev.dewdew.world';
